@@ -1,0 +1,1452 @@
+[
+  {
+    "id": 1,
+    "question": "Qual é a capital da França?",
+    "options": [
+      "Paris",
+      "Lyon",
+      "Marselha",
+      "Nice"
+    ],
+    "answer": "Paris"
+  },
+  {
+    "id": 2,
+    "question": "Quem escreveu Dom Quixote?",
+    "options": [
+      "Cervantes",
+      "Shakespeare",
+      "Camões",
+      "Kafka"
+    ],
+    "answer": "Cervantes"
+  },
+  {
+    "id": 3,
+    "question": "Qual é o maior planeta do Sistema Solar?",
+    "options": [
+      "Terra",
+      "Júpiter",
+      "Saturno",
+      "Marte"
+    ],
+    "answer": "Júpiter"
+  },
+  {
+    "id": 4,
+    "question": "Em que ano o homem pisou na Lua pela primeira vez?",
+    "options": [
+      "1965",
+      "1969",
+      "1972",
+      "1959"
+    ],
+    "answer": "1969"
+  },
+  {
+    "id": 5,
+    "question": "Qual é a fórmula química da água?",
+    "options": [
+      "H2O",
+      "CO2",
+      "O2",
+      "NaCl"
+    ],
+    "answer": "H2O"
+  },
+  {
+    "id": 6,
+    "question": "Quem pintou a Mona Lisa?",
+    "options": [
+      "Leonardo da Vinci",
+      "Michelangelo",
+      "Raphael",
+      "Donatello"
+    ],
+    "answer": "Leonardo da Vinci"
+  },
+  {
+    "id": 7,
+    "question": "Qual é o idioma mais falado no mundo?",
+    "options": [
+      "Inglês",
+      "Mandarim",
+      "Espanhol",
+      "Hindi"
+    ],
+    "answer": "Mandarim"
+  },
+  {
+    "id": 8,
+    "question": "Qual é o símbolo químico do ouro?",
+    "options": [
+      "Au",
+      "Ag",
+      "Fe",
+      "Pb"
+    ],
+    "answer": "Au"
+  },
+  {
+    "id": 9,
+    "question": "Qual é a capital do Brasil?",
+    "options": [
+      "São Paulo",
+      "Brasília",
+      "Rio de Janeiro",
+      "Salvador"
+    ],
+    "answer": "Brasília"
+  },
+  {
+    "id": 10,
+    "question": "Quem foi o primeiro presidente dos Estados Unidos?",
+    "options": [
+      "Abraham Lincoln",
+      "George Washington",
+      "Thomas Jefferson",
+      "John Adams"
+    ],
+    "answer": "George Washington"
+  },
+  {
+    "id": 11,
+    "question": "Qual é o oceano mais profundo?",
+    "options": [
+      "Atlântico",
+      "Pacífico",
+      "Índico",
+      "Ártico"
+    ],
+    "answer": "Pacífico"
+  },
+  {
+    "id": 12,
+    "question": "Qual é a montanha mais alta do mundo?",
+    "options": [
+      "K2",
+      "Everest",
+      "Kilimanjaro",
+      "Mont Blanc"
+    ],
+    "answer": "Everest"
+  },
+  {
+    "id": 13,
+    "question": "Quem descobriu o Brasil?",
+    "options": [
+      "Pedro Álvares Cabral",
+      "Cristóvão Colombo",
+      "Vasco da Gama",
+      "Fernão de Magalhães"
+    ],
+    "answer": "Pedro Álvares Cabral"
+  },
+  {
+    "id": 14,
+    "question": "Qual é o planeta mais próximo do Sol?",
+    "options": [
+      "Mercúrio",
+      "Vénus",
+      "Terra",
+      "Marte"
+    ],
+    "answer": "Mercúrio"
+  },
+  {
+    "id": 15,
+    "question": "Quem foi Albert Einstein?",
+    "options": [
+      "Cientista",
+      "Pintor",
+      "Músico",
+      "Político"
+    ],
+    "answer": "Cientista"
+  },
+  {
+    "id": 16,
+    "question": "Qual é o maior continente?",
+    "options": [
+      "África",
+      "América",
+      "Ásia",
+      "Europa"
+    ],
+    "answer": "Ásia"
+  },
+  {
+    "id": 17,
+    "question": "Quem inventou o telefone?",
+    "options": [
+      "Alexander Graham Bell",
+      "Thomas Edison",
+      "Nikola Tesla",
+      "Einstein"
+    ],
+    "answer": "Alexander Graham Bell"
+  },
+  {
+    "id": 18,
+    "question": "Qual é a moeda do Japão?",
+    "options": [
+      "Yuan",
+      "Yen",
+      "Won",
+      "Rupia"
+    ],
+    "answer": "Yen"
+  },
+  {
+    "id": 19,
+    "question": "Qual é a capital de Itália?",
+    "options": [
+      "Milão",
+      "Roma",
+      "Florença",
+      "Veneza"
+    ],
+    "answer": "Roma"
+  },
+  {
+    "id": 20,
+    "question": "Quem escreveu 'Os Lusíadas'?",
+    "options": [
+      "Camões",
+      "Pessoa",
+      "Eça de Queirós",
+      "Saramago"
+    ],
+    "answer": "Camões"
+  },
+  {
+    "id": 21,
+    "question": "Qual é o país mais populoso do mundo?",
+    "options": [
+      "Índia",
+      "China",
+      "EUA",
+      "Indonésia"
+    ],
+    "answer": "China"
+  },
+  {
+    "id": 22,
+    "question": "Qual é o menor planeta do Sistema Solar?",
+    "options": [
+      "Plutão",
+      "Mercúrio",
+      "Marte",
+      "Vénus"
+    ],
+    "answer": "Mercúrio"
+  },
+  {
+    "id": 23,
+    "question": "Quem pintou 'A Noite Estrelada'?",
+    "options": [
+      "Van Gogh",
+      "Picasso",
+      "Monet",
+      "Rembrandt"
+    ],
+    "answer": "Van Gogh"
+  },
+  {
+    "id": 24,
+    "question": "Quem foi o primeiro homem no espaço?",
+    "options": [
+      "Neil Armstrong",
+      "Yuri Gagarin",
+      "Buzz Aldrin",
+      "John Glenn"
+    ],
+    "answer": "Yuri Gagarin"
+  },
+  {
+    "id": 25,
+    "question": "Qual é a capital da Alemanha?",
+    "options": [
+      "Munique",
+      "Berlim",
+      "Frankfurt",
+      "Hamburgo"
+    ],
+    "answer": "Berlim"
+  },
+  {
+    "id": 26,
+    "question": "Qual é a principal língua da Argentina?",
+    "options": [
+      "Português",
+      "Inglês",
+      "Espanhol",
+      "Italiano"
+    ],
+    "answer": "Espanhol"
+  },
+  {
+    "id": 27,
+    "question": "Qual é a capital da Rússia?",
+    "options": [
+      "São Petersburgo",
+      "Moscovo",
+      "Kiev",
+      "Varsóvia"
+    ],
+    "answer": "Moscovo"
+  },
+  {
+    "id": 28,
+    "question": "Quantos ossos tem o corpo humano adulto?",
+    "options": [
+      "206",
+      "210",
+      "198",
+      "220"
+    ],
+    "answer": "206"
+  },
+  {
+    "id": 29,
+    "question": "Quem foi o criador da Microsoft?",
+    "options": [
+      "Bill Gates",
+      "Steve Jobs",
+      "Mark Zuckerberg",
+      "Elon Musk"
+    ],
+    "answer": "Bill Gates"
+  },
+  {
+    "id": 30,
+    "question": "Quem foi o criador da Apple?",
+    "options": [
+      "Steve Jobs",
+      "Bill Gates",
+      "Larry Page",
+      "Elon Musk"
+    ],
+    "answer": "Steve Jobs"
+  },
+  {
+    "id": 31,
+    "question": "Qual é o país do samba?",
+    "options": [
+      "Argentina",
+      "México",
+      "Brasil",
+      "Cuba"
+    ],
+    "answer": "Brasil"
+  },
+  {
+    "id": 32,
+    "question": "Quem pintou a Capela Sistina?",
+    "options": [
+      "Michelangelo",
+      "Da Vinci",
+      "Raphael",
+      "Caravaggio"
+    ],
+    "answer": "Michelangelo"
+  },
+  {
+    "id": 33,
+    "question": "Qual é o maior mamífero do mundo?",
+    "options": [
+      "Elefante",
+      "Baleia Azul",
+      "Tubarão Branco",
+      "Girafa"
+    ],
+    "answer": "Baleia Azul"
+  },
+  {
+    "id": 34,
+    "question": "Qual é o rio mais longo do mundo?",
+    "options": [
+      "Amazonas",
+      "Nilo",
+      "Yangtzé",
+      "Mississipi"
+    ],
+    "answer": "Nilo"
+  },
+  {
+    "id": 35,
+    "question": "Qual é o animal símbolo da Austrália?",
+    "options": [
+      "Canguru",
+      "Koala",
+      "Emu",
+      "Dingo"
+    ],
+    "answer": "Canguru"
+  },
+  {
+    "id": 36,
+    "question": "Quem é conhecido como 'Rei do Futebol'?",
+    "options": [
+      "Pelé",
+      "Maradona",
+      "Messi",
+      "Cristiano Ronaldo"
+    ],
+    "answer": "Pelé"
+  },
+  {
+    "id": 37,
+    "question": "Qual é a cor da caixa preta de um avião?",
+    "options": [
+      "Preta",
+      "Laranja",
+      "Azul",
+      "Amarela"
+    ],
+    "answer": "Laranja"
+  },
+  {
+    "id": 38,
+    "question": "Quem inventou a lâmpada elétrica?",
+    "options": [
+      "Thomas Edison",
+      "Tesla",
+      "Einstein",
+      "Volta"
+    ],
+    "answer": "Thomas Edison"
+  },
+  {
+    "id": 39,
+    "question": "Quem é o autor de 'Harry Potter'?",
+    "options": [
+      "J.K. Rowling",
+      "Tolkien",
+      "George R.R. Martin",
+      "Suzanne Collins"
+    ],
+    "answer": "J.K. Rowling"
+  },
+  {
+    "id": 40,
+    "question": "Qual é a capital da Espanha?",
+    "options": [
+      "Barcelona",
+      "Madrid",
+      "Valência",
+      "Sevilha"
+    ],
+    "answer": "Madrid"
+  },
+  {
+    "id": 41,
+    "question": "Quem pintou 'Guernica'?",
+    "options": [
+      "Picasso",
+      "Dali",
+      "Van Gogh",
+      "Monet"
+    ],
+    "answer": "Picasso"
+  },
+  {
+    "id": 42,
+    "question": "Qual é a capital de Portugal?",
+    "options": [
+      "Lisboa",
+      "Porto",
+      "Coimbra",
+      "Faro"
+    ],
+    "answer": "Lisboa"
+  },
+  {
+    "id": 43,
+    "question": "Qual é a moeda dos EUA?",
+    "options": [
+      "Euro",
+      "Dólar",
+      "Libra",
+      "Peso"
+    ],
+    "answer": "Dólar"
+  },
+  {
+    "id": 44,
+    "question": "Qual é o maior deserto do mundo?",
+    "options": [
+      "Saara",
+      "Gobi",
+      "Atacama",
+      "Antárctico"
+    ],
+    "answer": "Antárctico"
+  },
+  {
+    "id": 45,
+    "question": "Quem foi o fundador do Facebook?",
+    "options": [
+      "Mark Zuckerberg",
+      "Larry Page",
+      "Elon Musk",
+      "Bill Gates"
+    ],
+    "answer": "Mark Zuckerberg"
+  },
+  {
+    "id": 46,
+    "question": "Qual é o planeta conhecido como 'Planeta Vermelho'?",
+    "options": [
+      "Marte",
+      "Júpiter",
+      "Vénus",
+      "Saturno"
+    ],
+    "answer": "Marte"
+  },
+  {
+    "id": 47,
+    "question": "Quem foi o criador da teoria da evolução?",
+    "options": [
+      "Darwin",
+      "Newton",
+      "Einstein",
+      "Galileu"
+    ],
+    "answer": "Darwin"
+  },
+  {
+    "id": 48,
+    "question": "Qual é o continente onde fica o Egipto?",
+    "options": [
+      "África",
+      "Ásia",
+      "Europa",
+      "América"
+    ],
+    "answer": "África"
+  },
+  {
+    "id": 49,
+    "question": "Qual é o segundo maior país do mundo?",
+    "options": [
+      "China",
+      "Canadá",
+      "EUA",
+      "Rússia"
+    ],
+    "answer": "Canadá"
+  },
+  {
+    "id": 50,
+    "question": "Quem foi o autor de 'O Pequeno Príncipe'?",
+    "options": [
+      "Antoine de Saint-Exupéry",
+      "Victor Hugo",
+      "Camus",
+      "Balzac"
+    ],
+    "answer": "Antoine de Saint-Exupéry"
+  },
+  {
+    "id": 51,
+    "question": "Qual é o país conhecido como 'Terra do Sol Nascente'?",
+    "options": ["China", "Japão", "Coreia do Sul", "Tailândia"],
+    "answer": "Japão"
+  },
+  {
+    "id": 52,
+    "question": "Qual é o metal líquido em temperatura ambiente?",
+    "options": ["Mercúrio", "Ferro", "Alumínio", "Chumbo"],
+    "answer": "Mercúrio"
+  },
+  {
+    "id": 53,
+    "question": "Quem formulou as Leis do Movimento?",
+    "options": ["Galileu Galilei", "Isaac Newton", "Albert Einstein", "Nikola Tesla"],
+    "answer": "Isaac Newton"
+  },
+  {
+    "id": 54,
+    "question": "Qual é o maior oceano do mundo?",
+    "options": ["Atlântico", "Pacífico", "Índico", "Ártico"],
+    "answer": "Pacífico"
+  },
+  {
+    "id": 55,
+    "question": "Qual é o país da Torre Eiffel?",
+    "options": ["Itália", "França", "Alemanha", "Espanha"],
+    "answer": "França"
+  },
+  {
+    "id": 56,
+    "question": "Quem descobriu a penicilina?",
+    "options": ["Louis Pasteur", "Alexander Fleming", "Robert Koch", "Marie Curie"],
+    "answer": "Alexander Fleming"
+  },
+  {
+    "id": 57,
+    "question": "Qual é o idioma oficial do Egito?",
+    "options": ["Inglês", "Árabe", "Francês", "Turco"],
+    "answer": "Árabe"
+  },
+  {
+    "id": 58,
+    "question": "Qual país venceu a Copa do Mundo de 2002?",
+    "options": ["Alemanha", "Brasil", "Argentina", "Itália"],
+    "answer": "Brasil"
+  },
+  {
+    "id": 59,
+    "question": "Qual é o maior planeta anão do Sistema Solar?",
+    "options": ["Plutão", "Ceres", "Eris", "Haumea"],
+    "answer": "Plutão"
+  },
+  {
+    "id": 60,
+    "question": "Quem foi o criador da obra 'A República'?",
+    "options": ["Platão", "Aristóteles", "Sócrates", "Homero"],
+    "answer": "Platão"
+  },
+  {
+    "id": 61,
+    "question": "Qual é o país mais extenso do mundo?",
+    "options": ["China", "Rússia", "Canadá", "EUA"],
+    "answer": "Rússia"
+  },
+  {
+    "id": 62,
+    "question": "Quem pintou 'O Grito'?",
+    "options": ["Edvard Munch", "Picasso", "Van Gogh", "Monet"],
+    "answer": "Edvard Munch"
+  },
+  {
+    "id": 63,
+    "question": "Qual é o maior arquipélago do mundo?",
+    "options": ["Filipinas", "Indonésia", "Maldivas", "Japão"],
+    "answer": "Indonésia"
+  },
+  {
+    "id": 64,
+    "question": "Quem foi o criador da teoria da relatividade?",
+    "options": ["Einstein", "Newton", "Galileu", "Planck"],
+    "answer": "Einstein"
+  },
+  {
+    "id": 65,
+    "question": "Qual é a capital do Canadá?",
+    "options": ["Toronto", "Vancouver", "Ottawa", "Montreal"],
+    "answer": "Ottawa"
+  },
+  {
+    "id": 66,
+    "question": "Qual é o menor país do mundo?",
+    "options": ["Mônaco", "Vaticano", "San Marino", "Malta"],
+    "answer": "Vaticano"
+  },
+  {
+    "id": 67,
+    "question": "Quem foi o primeiro homem a pisar na Lua?",
+    "options": ["Buzz Aldrin", "Neil Armstrong", "Yuri Gagarin", "Michael Collins"],
+    "answer": "Neil Armstrong"
+  },
+  {
+    "id": 68,
+    "question": "Qual é a capital da Austrália?",
+    "options": ["Sydney", "Melbourne", "Camberra", "Brisbane"],
+    "answer": "Camberra"
+  },
+  {
+    "id": 69,
+    "question": "Qual é o esporte mais popular do mundo?",
+    "options": ["Basquete", "Futebol", "Tênis", "Críquete"],
+    "answer": "Futebol"
+  },
+  {
+    "id": 70,
+    "question": "Quem é o deus dos mares na mitologia grega?",
+    "options": ["Zeus", "Apolo", "Poseidon", "Hades"],
+    "answer": "Poseidon"
+  },
+  {
+    "id": 71,
+    "question": "Qual é a capital da Argentina?",
+    "options": ["Buenos Aires", "Córdoba", "Rosário", "Mendoza"],
+    "answer": "Buenos Aires"
+  },
+  {
+    "id": 72,
+    "question": "Quem escreveu 'A Divina Comédia'?",
+    "options": ["Dante Alighieri", "Boccaccio", "Petrarca", "Maquiavel"],
+    "answer": "Dante Alighieri"
+  },
+  {
+    "id": 73,
+    "question": "Qual é o maior lago do mundo?",
+    "options": ["Lago Vitória", "Mar Cáspio", "Lago Baikal", "Lago Superior"],
+    "answer": "Mar Cáspio"
+  },
+  {
+    "id": 74,
+    "question": "Qual é o elemento mais abundante no Universo?",
+    "options": ["Oxigênio", "Hidrogênio", "Carbono", "Hélio"],
+    "answer": "Hidrogênio"
+  },
+  {
+    "id": 75,
+    "question": "Quem foi o fundador do Império Mongol?",
+    "options": ["Kublai Khan", "Genghis Khan", "Tamerlão", "Átila"],
+    "answer": "Genghis Khan"
+  },
+  {
+    "id": 76,
+    "question": "Qual é a moeda do Reino Unido?",
+    "options": ["Euro", "Dólar", "Libra", "Franco"],
+    "answer": "Libra"
+  },
+  {
+    "id": 77,
+    "question": "Quem inventou a imprensa moderna?",
+    "options": ["Johannes Gutenberg", "Leonardo da Vinci", "Newton", "Galileu"],
+    "answer": "Johannes Gutenberg"
+  },
+  {
+    "id": 78,
+    "question": "Qual é o maior deserto quente do mundo?",
+    "options": ["Saara", "Kalahari", "Atacama", "Gobi"],
+    "answer": "Saara"
+  },
+  {
+    "id": 79,
+    "question": "Qual é o símbolo químico do ferro?",
+    "options": ["Ir", "Fe", "F", "Fr"],
+    "answer": "Fe"
+  },
+  {
+    "id": 80,
+    "question": "Qual é a capital da China?",
+    "options": ["Xangai", "Pequim", "Hong Kong", "Cantão"],
+    "answer": "Pequim"
+  },
+  {
+    "id": 81,
+    "question": "Quem foi o criador da psicanálise?",
+    "options": ["Freud", "Jung", "Piaget", "Skinner"],
+    "answer": "Freud"
+  },
+  {
+    "id": 82,
+    "question": "Qual é o país com mais ilhas no mundo?",
+    "options": ["Noruega", "Indonésia", "Filipinas", "Suécia"],
+    "answer": "Suécia"
+  },
+  {
+    "id": 83,
+    "question": "Qual é a unidade básica da vida?",
+    "options": ["Átomo", "Molécula", "Célula", "Tecido"],
+    "answer": "Célula"
+  },
+  {
+    "id": 84,
+    "question": "Qual é a capital da África do Sul?",
+    "options": ["Pretória", "Cidade do Cabo", "Joanesburgo", "Durban"],
+    "answer": "Pretória"
+  },
+  {
+    "id": 85,
+    "question": "Quem escreveu '1984'?",
+    "options": ["George Orwell", "Aldous Huxley", "Ray Bradbury", "Kafka"],
+    "answer": "George Orwell"
+  },
+  {
+    "id": 86,
+    "question": "Qual é o animal terrestre mais rápido?",
+    "options": ["Leopardo", "Cavalo", "Guepardo", "Antílope"],
+    "answer": "Guepardo"
+  },
+  {
+    "id": 87,
+    "question": "Qual é a capital da Turquia?",
+    "options": ["Istambul", "Ancara", "Esmirna", "Antália"],
+    "answer": "Ancara"
+  },
+  {
+    "id": 88,
+    "question": "Quem foi o primeiro imperador de Roma?",
+    "options": ["Júlio César", "Augusto", "Nero", "Trajano"],
+    "answer": "Augusto"
+  },
+  {
+    "id": 89,
+    "question": "Qual é a fórmula da molécula de oxigênio?",
+    "options": ["O", "O2", "O3", "H2O"],
+    "answer": "O2"
+  },
+  {
+    "id": 90,
+    "question": "Qual é o maior país da América do Sul?",
+    "options": ["Brasil", "Argentina", "Colômbia", "Peru"],
+    "answer": "Brasil"
+  },
+  {
+    "id": 91,
+    "question": "Quem pintou 'As Meninas'?",
+    "options": ["Velázquez", "Goya", "Rembrandt", "Caravaggio"],
+    "answer": "Velázquez"
+  },
+  {
+    "id": 92,
+    "question": "Qual é a capital da Grécia?",
+    "options": ["Esparta", "Atenas", "Salónica", "Rodes"],
+    "answer": "Atenas"
+  },
+  {
+    "id": 93,
+    "question": "Qual é a língua oficial da Suíça?",
+    "options": ["Alemão", "Francês", "Italiano", "Todas as anteriores"],
+    "answer": "Todas as anteriores"
+  },
+  {
+    "id": 94,
+    "question": "Quem foi o primeiro Papa?",
+    "options": ["São Pedro", "São Paulo", "São João", "São Tiago"],
+    "answer": "São Pedro"
+  },
+  {
+    "id": 95,
+    "question": "Qual é a capital da Índia?",
+    "options": ["Bombaim", "Nova Délhi", "Calcutá", "Bangalore"],
+    "answer": "Nova Délhi"
+  },
+  {
+    "id": 96,
+    "question": "Quem escreveu 'A Odisséia'?",
+    "options": ["Homero", "Sófocles", "Platão", "Virgílio"],
+    "answer": "Homero"
+  },
+  {
+    "id": 97,
+    "question": "Qual é o maior satélite natural do Sistema Solar?",
+    "options": ["Lua", "Europa", "Titã", "Ganimedes"],
+    "answer": "Ganimedes"
+  },
+  {
+    "id": 98,
+    "question": "Qual país é famoso pelas pirâmides?",
+    "options": ["México", "Egito", "Peru", "China"],
+    "answer": "Egito"
+  },
+  {
+    "id": 99,
+    "question": "Quem descobriu a América em 1492?",
+    "options": ["Cristóvão Colombo", "Américo Vespúcio", "Vasco da Gama", "Cabral"],
+    "answer": "Cristóvão Colombo"
+  },
+  {
+    "id": 100,
+    "question": "Qual é a capital da Coreia do Sul?",
+    "options": ["Seul", "Pyongyang", "Busan", "Incheon"],
+    "answer": "Seul"
+  },
+  {
+    "id": 101,
+    "question": "Qual é o maior mamífero do planeta?",
+    "options": ["Elefante", "Baleia-Azul", "Orca", "Hipopótamo"],
+    "answer": "Baleia-Azul"
+  },
+  {
+    "id": 102,
+    "question": "Quem foi o autor de 'Dom Quixote'?",
+    "options": ["Miguel de Cervantes", "Gabriel García Márquez", "Camões", "Fernando Pessoa"],
+    "answer": "Miguel de Cervantes"
+  },
+  {
+    "id": 103,
+    "question": "Qual é a capital do México?",
+    "options": ["Cancún", "Guadalajara", "Cidade do México", "Monterrey"],
+    "answer": "Cidade do México"
+  },
+  {
+    "id": 104,
+    "question": "Qual é a montanha mais alta do mundo?",
+    "options": ["Everest", "K2", "Makalu", "Kangchenjunga"],
+    "answer": "Everest"
+  },
+  {
+    "id": 105,
+    "question": "Quem foi o criador da lâmpada elétrica?",
+    "options": ["Nikola Tesla", "Thomas Edison", "Faraday", "Franklin"],
+    "answer": "Thomas Edison"
+  },
+  {
+    "id": 106,
+    "question": "Qual país sediou a Copa do Mundo de 2014?",
+    "options": ["Brasil", "África do Sul", "Alemanha", "Rússia"],
+    "answer": "Brasil"
+  },
+  {
+    "id": 107,
+    "question": "Qual é o planeta mais próximo do Sol?",
+    "options": ["Mercúrio", "Vênus", "Terra", "Marte"],
+    "answer": "Mercúrio"
+  },
+  {
+    "id": 108,
+    "question": "Quem pintou a Capela Sistina?",
+    "options": ["Michelangelo", "Leonardo da Vinci", "Rafael", "Donatello"],
+    "answer": "Michelangelo"
+  },
+  {
+    "id": 109,
+    "question": "Qual é a capital de Portugal?",
+    "options": ["Lisboa", "Porto", "Faro", "Coimbra"],
+    "answer": "Lisboa"
+  },
+  {
+    "id": 110,
+    "question": "Quem foi o primeiro presidente dos Estados Unidos?",
+    "options": ["Abraham Lincoln", "George Washington", "Thomas Jefferson", "John Adams"],
+    "answer": "George Washington"
+  },
+  {
+    "id": 111,
+    "question": "Qual é a capital do Japão?",
+    "options": ["Quioto", "Tóquio", "Osaka", "Hiroshima"],
+    "answer": "Tóquio"
+  },
+  {
+    "id": 112,
+    "question": "Quem descobriu a teoria da evolução?",
+    "options": ["Darwin", "Lamarck", "Wallace", "Pasteur"],
+    "answer": "Darwin"
+  },
+  {
+    "id": 113,
+    "question": "Qual é a moeda do Japão?",
+    "options": ["Yuan", "Yen", "Won", "Baht"],
+    "answer": "Yen"
+  },
+  {
+    "id": 114,
+    "question": "Quem escreveu 'Hamlet'?",
+    "options": ["Shakespeare", "Molière", "Goethe", "Camões"],
+    "answer": "Shakespeare"
+  },
+  {
+    "id": 115,
+    "question": "Qual país tem a maior população do mundo?",
+    "options": ["Índia", "China", "EUA", "Indonésia"],
+    "answer": "China"
+  },
+  {
+    "id": 116,
+    "question": "Qual é a capital da Alemanha?",
+    "options": ["Berlim", "Munique", "Hamburgo", "Frankfurt"],
+    "answer": "Berlim"
+  },
+  {
+    "id": 117,
+    "question": "Quem é conhecido como o 'pai da física moderna'?",
+    "options": ["Newton", "Einstein", "Planck", "Galileu"],
+    "answer": "Einstein"
+  },
+  {
+    "id": 118,
+    "question": "Qual é o maior rio do mundo em volume de água?",
+    "options": ["Amazonas", "Nilo", "Yangtzé", "Mississipi"],
+    "answer": "Amazonas"
+  },
+  {
+    "id": 119,
+    "question": "Qual é o deserto mais seco do mundo?",
+    "options": ["Saara", "Atacama", "Kalahari", "Gobi"],
+    "answer": "Atacama"
+  },
+  {
+    "id": 120,
+    "question": "Quem pintou 'A Noite Estrelada'?",
+    "options": ["Van Gogh", "Monet", "Degas", "Picasso"],
+    "answer": "Van Gogh"
+  },
+  {
+    "id": 121,
+    "question": "Qual é a capital da Rússia?",
+    "options": ["São Petersburgo", "Moscou", "Kiev", "Sochi"],
+    "answer": "Moscou"
+  },
+  {
+    "id": 122,
+    "question": "Quem foi o primeiro homem a viajar para o espaço?",
+    "options": ["Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin", "Laika"],
+    "answer": "Yuri Gagarin"
+  },
+  {
+    "id": 123,
+    "question": "Qual é a fórmula da água?",
+    "options": ["H2O", "CO2", "O2", "NaCl"],
+    "answer": "H2O"
+  },
+  {
+    "id": 124,
+    "question": "Qual país inventou o sushi?",
+    "options": ["China", "Japão", "Coreia do Sul", "Tailândia"],
+    "answer": "Japão"
+  },
+  {
+    "id": 125,
+    "question": "Quem foi o criador do Facebook?",
+    "options": ["Elon Musk", "Steve Jobs", "Mark Zuckerberg", "Bill Gates"],
+    "answer": "Mark Zuckerberg"
+  },
+  {
+    "id": 126,
+    "question": "Qual é a capital da Espanha?",
+    "options": ["Barcelona", "Madri", "Valência", "Sevilha"],
+    "answer": "Madri"
+  },
+  {
+    "id": 127,
+    "question": "Quem foi o autor de 'O Pequeno Príncipe'?",
+    "options": ["Saint-Exupéry", "Victor Hugo", "Balzac", "Molière"],
+    "answer": "Saint-Exupéry"
+  },
+  {
+    "id": 128,
+    "question": "Qual país é conhecido como 'Terra dos Cangurus'?",
+    "options": ["Nova Zelândia", "Austrália", "África do Sul", "Canadá"],
+    "answer": "Austrália"
+  },
+  {
+    "id": 129,
+    "question": "Qual é o maior continente do mundo?",
+    "options": ["África", "América", "Ásia", "Europa"],
+    "answer": "Ásia"
+  },
+  {
+    "id": 130,
+    "question": "Quem criou a teoria heliocêntrica?",
+    "options": ["Copérnico", "Galileu", "Kepler", "Newton"],
+    "answer": "Copérnico"
+  },
+  {
+    "id": 131,
+    "question": "Qual é a capital da França?",
+    "options": ["Marselha", "Lyon", "Paris", "Bordéus"],
+    "answer": "Paris"
+  },
+  {
+    "id": 132,
+    "question": "Quem foi o criador da Microsoft?",
+    "options": ["Steve Jobs", "Bill Gates", "Mark Zuckerberg", "Larry Page"],
+    "answer": "Bill Gates"
+  },
+  {
+    "id": 133,
+    "question": "Qual é o metal mais valioso do mundo?",
+    "options": ["Prata", "Ouro", "Platina", "Ródio"],
+    "answer": "Ródio"
+  },
+  {
+    "id": 134,
+    "question": "Qual é o idioma oficial do Brasil?",
+    "options": ["Espanhol", "Inglês", "Português", "Francês"],
+    "answer": "Português"
+  },
+  {
+    "id": 135,
+    "question": "Quem escreveu 'Os Lusíadas'?",
+    "options": ["Camões", "Pessoa", "Cervantes", "Shakespeare"],
+    "answer": "Camões"
+  },
+  {
+    "id": 136,
+    "question": "Qual é o país mais populoso da África?",
+    "options": ["Egito", "Nigéria", "África do Sul", "Etiópia"],
+    "answer": "Nigéria"
+  },
+  {
+    "id": 137,
+    "question": "Qual é a capital da Itália?",
+    "options": ["Veneza", "Milão", "Roma", "Florença"],
+    "answer": "Roma"
+  },
+  {
+    "id": 138,
+    "question": "Quem é conhecido como 'o pai da aviação' no Brasil?",
+    "options": ["Irmãos Wright", "Alberto Santos Dumont", "Bartolomeu de Gusmão", "Oscar Niemeyer"],
+    "answer": "Alberto Santos Dumont"
+  },
+  {
+    "id": 139,
+    "question": "Qual é o símbolo químico do ouro?",
+    "options": ["Ag", "Au", "Pb", "Pt"],
+    "answer": "Au"
+  },
+  {
+    "id": 140,
+    "question": "Qual é a capital do Egito?",
+    "options": ["Cairo", "Alexandria", "Luxor", "Gizé"],
+    "answer": "Cairo"
+  },
+  {
+    "id": 141,
+    "question": "Quem foi o autor de 'A Metamorfose'?",
+    "options": ["Kafka", "Goethe", "Nietzsche", "Camus"],
+    "answer": "Kafka"
+  },
+  {
+    "id": 142,
+    "question": "Qual é a capital da Coreia do Norte?",
+    "options": ["Seul", "Pyongyang", "Busan", "Incheon"],
+    "answer": "Pyongyang"
+  },
+  {
+    "id": 143,
+    "question": "Quem criou a teoria da gravidade?",
+    "options": ["Einstein", "Galileu", "Newton", "Kepler"],
+    "answer": "Newton"
+  },
+  {
+    "id": 144,
+    "question": "Qual é a maior ilha do mundo?",
+    "options": ["Groenlândia", "Madagascar", "Borneu", "Sumatra"],
+    "answer": "Groenlândia"
+  },
+  {
+    "id": 145,
+    "question": "Qual é a capital da Suécia?",
+    "options": ["Estocolmo", "Oslo", "Copenhague", "Helsinque"],
+    "answer": "Estocolmo"
+  },
+  {
+    "id": 146,
+    "question": "Quem pintou 'Guernica'?",
+    "options": ["Picasso", "Dalí", "Miró", "Velázquez"],
+    "answer": "Picasso"
+  },
+  {
+    "id": 147,
+    "question": "Qual é a capital da Noruega?",
+    "options": ["Oslo", "Estocolmo", "Copenhague", "Helsinque"],
+    "answer": "Oslo"
+  },
+  {
+    "id": 148,
+    "question": "Quem foi o criador do Google?",
+    "options": ["Sergey Brin e Larry Page", "Bill Gates", "Steve Jobs", "Elon Musk"],
+    "answer": "Sergey Brin e Larry Page"
+  },
+  {
+    "id": 149,
+    "question": "Qual é o país do tango?",
+    "options": ["Argentina", "Brasil", "Uruguai", "Chile"],
+    "answer": "Argentina"
+  },
+  {
+    "id": 150,
+    "question": "Quem escreveu 'O Senhor dos Anéis'?",
+    "options": ["J.K. Rowling", "J.R.R. Tolkien", "George R.R. Martin", "C.S. Lewis"],
+    "answer": "J.R.R. Tolkien"
+  },
+  {
+    "id": 151,
+    "question": "Qual é a capital do Canadá?",
+    "options": ["Toronto", "Vancouver", "Ottawa", "Montreal"],
+    "answer": "Ottawa"
+  },
+  {
+    "id": 152,
+    "question": "Quem foi o fundador do Islã?",
+    "options": ["Jesus", "Moisés", "Maomé", "Buda"],
+    "answer": "Maomé"
+  },
+  {
+    "id": 153,
+    "question": "Qual é o país da Torre de Pisa?",
+    "options": ["Espanha", "Itália", "França", "Alemanha"],
+    "answer": "Itália"
+  },
+  {
+    "id": 154,
+    "question": "Qual é a capital da Polônia?",
+    "options": ["Varsóvia", "Cracóvia", "Gdansk", "Poznan"],
+    "answer": "Varsóvia"
+  },
+  {
+    "id": 155,
+    "question": "Quem descobriu o Brasil?",
+    "options": ["Pedro Álvares Cabral", "Cristóvão Colombo", "Vasco da Gama", "Fernão de Magalhães"],
+    "answer": "Pedro Álvares Cabral"
+  },
+  {
+    "id": 156,
+    "question": "Qual é o maior animal terrestre?",
+    "options": ["Rinoceronte", "Girafa", "Elefante-Africano", "Hipopótamo"],
+    "answer": "Elefante-Africano"
+  },
+  {
+    "id": 157,
+    "question": "Qual é a capital do Chile?",
+    "options": ["Santiago", "Valparaíso", "Concepción", "La Serena"],
+    "answer": "Santiago"
+  },
+  {
+    "id": 158,
+    "question": "Quem inventou o avião?",
+    "options": ["Santos Dumont", "Irmãos Wright", "Leonardo da Vinci", "Bleriot"],
+    "answer": "Santos Dumont"
+  },
+  {
+    "id": 159,
+    "question": "Qual é o menor continente do mundo?",
+    "options": ["Europa", "Oceania", "América do Sul", "Antártida"],
+    "answer": "Oceania"
+  },
+  {
+    "id": 160,
+    "question": "Quem pintou 'A Última Ceia'?",
+    "options": ["Leonardo da Vinci", "Michelangelo", "Rafael", "Botticelli"],
+    "answer": "Leonardo da Vinci"
+  },
+  {
+    "id": 161,
+    "question": "Qual é a capital do Peru?",
+    "options": ["Cusco", "Lima", "Arequipa", "Trujillo"],
+    "answer": "Lima"
+  },
+  {
+    "id": 162,
+    "question": "Quem foi o criador da obra 'O Príncipe'?",
+    "options": ["Maquiavel", "Platão", "Aristóteles", "Cícero"],
+    "answer": "Maquiavel"
+  },
+  {
+    "id": 163,
+    "question": "Qual é a capital da Hungria?",
+    "options": ["Budapeste", "Praga", "Viena", "Bratislava"],
+    "answer": "Budapeste"
+  },
+  {
+    "id": 164,
+    "question": "Quem escreveu 'Orgulho e Preconceito'?",
+    "options": ["Jane Austen", "Charlotte Brontë", "Emily Brontë", "Mary Shelley"],
+    "answer": "Jane Austen"
+  },
+  {
+    "id": 165,
+    "question": "Qual é a capital da Bélgica?",
+    "options": ["Bruxelas", "Antuérpia", "Gante", "Liège"],
+    "answer": "Bruxelas"
+  },
+  {
+    "id": 166,
+    "question": "Quem foi o criador da teoria da psicanálise?",
+    "options": ["Freud", "Jung", "Skinner", "Piaget"],
+    "answer": "Freud"
+  },
+  {
+    "id": 167,
+    "question": "Qual é o maior arquipélago da América?",
+    "options": ["Bahamas", "Antilhas", "Havaí", "Bermudas"],
+    "answer": "Antilhas"
+  },
+  {
+    "id": 168,
+    "question": "Quem descobriu a América antes de Colombo?",
+    "options": ["Vikings", "Chineses", "Árabes", "Fenícios"],
+    "answer": "Vikings"
+  },
+  {
+    "id": 169,
+    "question": "Qual é a capital da Colômbia?",
+    "options": ["Medellín", "Cali", "Bogotá", "Cartagena"],
+    "answer": "Bogotá"
+  },
+  {
+    "id": 170,
+    "question": "Quem é o deus do trovão na mitologia nórdica?",
+    "options": ["Odin", "Thor", "Loki", "Frey"],
+    "answer": "Thor"
+  },
+  {
+    "id": 171,
+    "question": "Qual é a capital da Finlândia?",
+    "options": ["Estocolmo", "Oslo", "Helsinque", "Copenhague"],
+    "answer": "Helsinque"
+  },
+  {
+    "id": 172,
+    "question": "Quem foi o autor de 'O Retrato de Dorian Gray'?",
+    "options": ["Oscar Wilde", "Charles Dickens", "George Orwell", "Jane Austen"],
+    "answer": "Oscar Wilde"
+  },
+  {
+    "id": 173,
+    "question": "Qual é a capital da Dinamarca?",
+    "options": ["Copenhague", "Estocolmo", "Oslo", "Helsinque"],
+    "answer": "Copenhague"
+  },
+  {
+    "id": 174,
+    "question": "Quem foi o criador da teoria do Big Bang?",
+    "options": ["Einstein", "Hubble", "Lemaître", "Galileu"],
+    "answer": "Lemaître"
+  },
+  {
+    "id": 175,
+    "question": "Qual é a capital da Islândia?",
+    "options": ["Reiquiavique", "Oslo", "Copenhague", "Helsinque"],
+    "answer": "Reiquiavique"
+  },
+  {
+    "id": 176,
+    "question": "Quem foi o autor de 'O Processo'?",
+    "options": ["Franz Kafka", "James Joyce", "Virginia Woolf", "Ernest Hemingway"],
+    "answer": "Franz Kafka"
+  },
+  {
+    "id": 177,
+    "question": "Qual é a capital da Romênia?",
+    "options": ["Bucareste", "Budapeste", "Sofia", "Praga"],
+    "answer": "Bucareste"
+  },
+  {
+    "id": 178,
+    "question": "Quem foi o criador da teoria do caos?",
+    "options": ["Lorenz", "Einstein", "Newton", "Hawking"],
+    "answer": "Lorenz"
+  },
+  {
+    "id": 179,
+    "question": "Qual é a capital da Ucrânia?",
+    "options": ["Kiev", "Moscou", "Minsk", "Chisinau"],
+    "answer": "Kiev"
+  },
+  {
+    "id": 180,
+    "question": "Quem escreveu 'O Sol é Para Todos'?",
+    "options": ["Harper Lee", "Mark Twain", "Ernest Hemingway", "F. Scott Fitzgerald"],
+    "answer": "Harper Lee"
+  },
+  {
+    "id": 181,
+    "question": "Qual é a capital da Bulgária?",
+    "options": ["Sofia", "Sofala", "Budapeste", "Praga"],
+    "answer": "Sofia"
+  },
+  {
+    "id": 182,
+    "question": "Quem foi o autor de 'Crime e Castigo'?",
+    "options": ["Fiódor Dostoiévski", "Liev Tolstói", "Anton Tchekhov", "Ivan Turguêniev"],
+    "answer": "Fiódor Dostoiévski"
+  },
+  {
+    "id": 183,
+    "question": "Qual é a capital da Sérvia?",
+    "options": ["Belgrado", "Zagreb", "Sarajevo", "Podgorica"],
+    "answer": "Belgrado"
+  },
+  {
+    "id": 184,
+    "question": "Quem foi o criador da teoria da relatividade restrita?",
+    "options": ["Einstein", "Newton", "Galileu", "Hawking"],
+    "answer": "Einstein"
+  },
+  {
+    "id": 185,
+    "question": "Qual é a capital da Eslováquia?",
+    "options": ["Bratislava", "Praga", "Budapeste", "Ljubljana"],
+    "answer": "Bratislava"
+  },
+  {
+    "id": 186,
+    "question": "Quem escreveu 'O Apanhador no Campo de Centeio'?",
+    "options": ["J.D. Salinger", "Ernest Hemingway", "F. Scott Fitzgerald", "John Steinbeck"],
+    "answer": "J.D. Salinger"
+  },
+  {
+    "id": 187,
+    "question": "Qual é a capital da Croácia?",
+    "options": ["Zagreb", "Dubrovnik", "Split", "Rijeka"],
+    "answer": "Zagreb"
+  },
+  {
+    "id": 188,
+    "question": "Quem foi o autor de 'O Grande Gatsby'?",
+    "options": ["F. Scott Fitzgerald", "Ernest Hemingway", "William Faulkner", "John Steinbeck"],
+    "answer": "F. Scott Fitzgerald"
+  },
+  {
+    "id": 189,
+    "question": "Qual é a capital da Eslovênia?",
+    "options": ["Ljubljana", "Zagreb", "Bratislava", "Praga"],
+    "answer": "Ljubljana"
+  },
+  {
+    "id": 190,
+    "question": "Quem foi o autor de 'A Revolução dos Bichos'?",
+    "options": ["George Orwell", "Aldous Huxley", "Ray Bradbury", "Kurt Vonnegut"],
+    "answer": "George Orwell"
+  },
+  {
+    "id": 191,
+    "question": "Qual é a capital da Macedônia do Norte?",
+    "options": ["Skopje", "Sofala", "Belgrado", "Sarajevo"],
+    "answer": "Skopje"
+  },
+  {
+    "id": 192,
+    "question": "Quem foi o autor de 'O Morro dos Ventos Uivantes'?",
+    "options": ["Emily Brontë", "Charlotte Brontë", "Jane Austen", "Mary Shelley"],
+    "answer": "Emily Brontë"
+  },
+  {
+    "id": 193,
+    "question": "Qual é a capital da Albânia?",
+    "options": ["Tirana", "Pristina", "Skopje", "Sarajevo"],
+    "answer": "Tirana"
+  },
+  {
+    "id": 194,
+    "question": "Quem foi o autor de 'O Estrangeiro'?",
+    "options": ["Albert Camus", "Jean-Paul Sartre", "Simone de Beauvoir", "André Gide"],
+    "answer": "Albert Camus"
+  },
+  {
+    "id": 195,
+    "question": "Qual é a capital da Bósnia e Herzegovina?",
+    "options": ["Sarajevo", "Banja Luka", "Mostar", "Zenica"],
+    "answer": "Sarajevo"
+  },
+  {
+    "id": 196,
+    "question": "Quem foi o autor de 'O Lobo da Estepe'?",
+    "options": ["Hermann Hesse", "Thomas Mann", "Franz Kafka", "Rainer Maria Rilke"],
+    "answer": "Hermann Hesse"
+  },
+  {
+    "id": 197,
+    "question": "Qual é a capital da Moldávia?",
+    "options": ["Chisinau", "Tirana", "Skopje", "Sarajevo"],
+    "answer": "Chisinau"
+  },
+  {
+    "id": 198,
+    "question": "Quem foi o autor de 'O Nome da Rosa'?",
+    "options": ["Umberto Eco", "Italo Calvino", "Milan Kundera", "Gabriel García Márquez"],
+    "answer": "Umberto Eco"
+  },
+  {
+    "id": 199,
+    "question": "Qual é a capital do Kosovo?",
+    "options": ["Pristina", "Tirana", "Skopje", "Sarajevo"],
+    "answer": "Pristina"
+  },
+  {
+    "id": 200,
+    "question": "Quem foi o autor de 'A Montanha Mágica'?",
+    "options": ["Thomas Mann", "Hermann Hesse", "Franz Kafka", "Rainer Maria Rilke"],
+    "answer": "Thomas Mann"
+  }
+]
