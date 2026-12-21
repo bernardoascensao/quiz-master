@@ -1,7 +1,6 @@
-import { Server, Socket } from "socket.io";
+import { AppServer, AppSocket } from "./types";
 import crypto from "crypto";
 import { Room } from "../domain/room";
-import { Player } from "../domain/player";
 import { rooms, userSockets } from ".";
 import { broadcastRooms, getAvailableRooms } from "./utils";
 
@@ -9,7 +8,7 @@ export function getRooms() {
   return rooms;
 }
 
-export function handleRoomEvents(io: Server, socket: Socket) {
+export function handleRoomEvents(io: AppServer, socket: AppSocket) {
   // Send the list of available rooms to the newly connected player
   socket.emit("rooms:list", getAvailableRooms());
 
@@ -31,7 +30,11 @@ export function handleRoomEvents(io: Server, socket: Socket) {
     socket.emit("rooms:created", room);
   });
 
-  socket.on("rooms:join", (data: { roomId: string; user: Player }) => {
+  socket.on("rooms:join", (data: { roomId: string }) => {
+    if (!data || typeof data.roomId !== "string") return;
+
+    // Identity comes from the authenticated socket, never from the client payload
+    const user = socket.data.user;
     const room = rooms[data.roomId];
 
     if (!room) {
@@ -50,23 +53,23 @@ export function handleRoomEvents(io: Server, socket: Socket) {
     }
 
     // If the user already has a session, disconnect it
-    const oldSocketId = userSockets.get(data.user.id);
+    const oldSocketId = userSockets.get(user.id);
     if (oldSocketId && oldSocketId !== socket.id) {
-      console.log(`Disconnecting old socket for user ${data.user.id}: ${oldSocketId}`);
+      console.log(`Disconnecting old socket for user ${user.id}: ${oldSocketId}`);
       io.sockets.sockets.get(oldSocketId)?.disconnect(true);
     }
 
     // Save the new socket id for the new session
-    userSockets.set(data.user.id, socket.id);
+    userSockets.set(user.id, socket.id);
 
     // Delete the player with the old session and add the new one
-    room.players = room.players.filter(p => p.id !== data.user.id);
+    room.players = room.players.filter(p => p.id !== user.id);
 
     room.players.push({
-      id: data.user.id,
-      name: data.user.name,
-      email: data.user.email,
-      picture: data.user.picture
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      picture: user.picture
     });
 
     socket.join(data.roomId);
@@ -79,9 +82,13 @@ export function handleRoomEvents(io: Server, socket: Socket) {
     broadcastRooms(io);
   });
 
-  socket.on("rooms:leave", (roomId: string, userId: string) => {
+  socket.on("rooms:leave", (roomId: string) => {
+    if (typeof roomId !== "string") return;
+
+    // A socket can only remove ITSELF from a room (id taken from the verified session)
+    const userId = socket.data.user.id;
     const room = rooms[roomId];
-    if (!room) return;
+    if (!room || !room.players.some(p => p.id === userId)) return;
 
     socket.leave(roomId);
     room.players = room.players.filter(p => p.id !== userId);

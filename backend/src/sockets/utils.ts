@@ -1,8 +1,8 @@
-import { Server, Socket } from "socket.io";
+import { AppServer, AppSocket } from "./types";
 import { userSockets, rooms } from ".";
 import { Room } from "../domain/room";
 
-export function handleSocketDisconnect(io: Server, socket: Socket) {
+export function handleSocketDisconnect(io: AppServer, socket: AppSocket) {
   socket.on("disconnect", () => {
     // Search for the userId associated with this socket
     let userIdToRemove: string | undefined;
@@ -47,7 +47,7 @@ export function handleSocketDisconnect(io: Server, socket: Socket) {
   });
 }
 
-export function cancelGame(io: Server, roomId: string, message: string) {
+export function cancelGame(io: AppServer, roomId: string, message: string) {
   const room = rooms[roomId];
   if (!room) return;
 
@@ -84,7 +84,7 @@ export function calculateScores(room: Room): { name: string, score: number, pict
   }));
 }
 
-export function broadcastRooms(io: Server) {
+export function broadcastRooms(io: AppServer) {
   io.emit("rooms:list", getAvailableRooms());
 }
 

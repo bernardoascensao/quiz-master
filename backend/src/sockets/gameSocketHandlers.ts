@@ -1,12 +1,14 @@
-import { Server, Socket } from "socket.io";
+import { AppServer, AppSocket } from "./types";
 import { getQuestions } from "../controllers/questionsController";
 import { rooms } from ".";
-import { Player } from "../domain/player";
 import { calculateScores } from "./utils";
 
-export function handleGameEvents(io: Server, socket: Socket) {
-  socket.on("player:ready", async (player: Player, roomId: string) => {
-    
+export function handleGameEvents(io: AppServer, socket: AppSocket) {
+  socket.on("player:ready", async (roomId: string) => {
+    if (typeof roomId !== "string") return;
+
+    // Identity comes from the authenticated socket, never from the client payload
+    const player = socket.data.user;
     const room = rooms[roomId];
     if (!room) {
       socket.emit("rooms:error", { message: "Room does not exist." });
@@ -54,7 +56,11 @@ export function handleGameEvents(io: Server, socket: Socket) {
     }
   });
 
-  socket.on("answer", (data: { player: { id: string, name: string }, answer: string, questionId: number }) => {
+  socket.on("answer", (data: { answer: string, questionId: number }) => {
+    if (!data) return;
+
+    // The answering player is always the authenticated user of this socket
+    const player = socket.data.user;
     const roomId = [...socket.rooms].find(r => r !== socket.id);
     if (!roomId) return;
 
@@ -65,10 +71,10 @@ export function handleGameEvents(io: Server, socket: Socket) {
       room.answers[data.questionId] = {};
     }
 
-    room.answers[data.questionId][data.player.id] = data.answer;
+    room.answers[data.questionId][player.id] = data.answer;
 
     io.to(roomId).emit("answerUpdate", {
-      player: data.player.name,
+      player: player.name,
       answer: data.answer
     });
 

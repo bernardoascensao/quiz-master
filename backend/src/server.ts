@@ -1,7 +1,7 @@
-import expressApp from "./src/config/express";
+import expressApp from "./config/express";
 import { createServer } from "http";
 import dotenv from "dotenv";
-import { initSocket } from "./src/config/socket";
+import { initSocket } from "./config/socket";
 
 dotenv.config();
 const PORT = process.env.PORT || 5000;
