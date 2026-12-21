@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Room } from "../types/room";
+import { RoomSummary } from "../types/room";
 
 export function useRooms() {
-  const [rooms, setRooms] = useState<Room[]>([]);
+  const [rooms, setRooms] = useState<RoomSummary[]>([]);
   const [roomId, setRoomId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);

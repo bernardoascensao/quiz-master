@@ -115,7 +115,17 @@ export default function MultiplayerQuiz({ socket, roomId, quitRoom }: { socket: 
 
     switch (gameState) {
       case "waiting":
-        return <div className="text-center">Waiting for players...</div>;
+        return (
+          <div className="text-center space-y-4">
+            <p>Waiting for players...</p>
+            <button
+              onClick={handleLeaveRoom}
+              className="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition cursor-pointer"
+            >
+              Leave room
+            </button>
+          </div>
+        );
 
       case "countdown":
         return <div className="text-center text-4xl font-bold">Game starting in {Math.ceil(remainingMs / 1000)}...</div>;
@@ -192,7 +202,7 @@ export default function MultiplayerQuiz({ socket, roomId, quitRoom }: { socket: 
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-linear-to-br from-blue-100 to-indigo-200 p-4">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 to-indigo-200 p-4">
       <LobbyHeader user={user!} logout={logout} />
       <div className="bg-white shadow-xl rounded-2xl max-h-[70vh] p-6 max-w-md w-full">
         {renderContent()}

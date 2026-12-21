@@ -1,11 +1,8 @@
-import { Question } from "./question";
-
-export interface Room {
+// What the server sends for each room in the lobby list.
+// It contains no player data (names, emails, ids): only what the lobby needs.
+export interface RoomSummary {
   id: string;
   name: string;
-  players: string[];
+  playersCount: number;
   maxPlayers: number;
-  isGameRunning: boolean;
-  questions: Question[];
-  answers: Record<string, string>; // Store the answers of the current question
 };

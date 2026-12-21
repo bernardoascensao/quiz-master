@@ -4,7 +4,7 @@ import MultiplayerQuiz from "./MultiplayerQuiz";
 import { useSocket } from "../hooks/useSocket";
 import { useRooms } from "../hooks/useRooms";
 import LobbyHeader from "./LobbyHeader";
-import { Room } from "../types/room";
+import { RoomSummary } from "../types/room";
 
 export default function Lobby() {
   const { user, logout } = useAuth();
@@ -25,7 +25,7 @@ export default function Lobby() {
   useEffect(() => {
     if (!socket) return;
 
-    const handleRoomsList = (rooms: Room[]) => setRooms(rooms);
+    const handleRoomsList = (rooms: RoomSummary[]) => setRooms(rooms);
     const handleRoomCreated = () => setCreating(false);
     const handleRoomError = (payload: { message: string }) => { console.error(payload.message); setError(payload.message) };
     const handleWaiting = ({ roomId }: { roomId: string }) => setRoomId(roomId);
@@ -39,7 +39,21 @@ export default function Lobby() {
       }
     };
 
+    // The server drops a player from their room when the connection is lost, so the UI must go back
+    // to the lobby too. "io server disconnect" means the account was opened in another tab.
+    const handleDisconnect = (reason: string) => {
+      setRoomId(null);
+      setError(
+        reason === "io server disconnect"
+          ? "This account was opened somewhere else. Refresh this page to use it here."
+          : "Connection lost. Reconnecting..."
+      );
+    };
+    const handleConnect = () => setError(null);
+
     socket.on("rooms:list", handleRoomsList);
+    socket.on("connect", handleConnect);
+    socket.on("disconnect", handleDisconnect);
     socket.on("rooms:created", handleRoomCreated);
     socket.on("rooms:error", handleRoomError);
     socket.on("waiting", handleWaiting);
@@ -48,6 +62,8 @@ export default function Lobby() {
     return () => {
       // this functions references must be the same as above to properly unregister
       socket.off("rooms:list", handleRoomsList);
+      socket.off("connect", handleConnect);
+      socket.off("disconnect", handleDisconnect);
       socket.off("rooms:created", handleRoomCreated);
       socket.off("rooms:error", handleRoomError);
       socket.off("waiting", handleWaiting);
@@ -121,11 +137,11 @@ export default function Lobby() {
                 <div>
                   <p className="font-medium">{room.name}</p>
                   <p className="text-sm text-gray-500">
-                    {room.players.length} / {room.maxPlayers} players
+                    {room.playersCount} / {room.maxPlayers} players
                   </p>
                 </div>
                 <button
-                  disabled={room.players.length >= room.maxPlayers}
+                  disabled={room.playersCount >= room.maxPlayers}
                   onClick={() => handleJoin(room.id)}
                   className="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 transition disabled:opacity-50 cursor-pointer"
                 >

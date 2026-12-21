@@ -1,11 +1,11 @@
 import { Question } from "./question";
-import { Room } from "./room";
+import { RoomSummary } from "./room";
 
 export type ScoreData = { name: string; score: number; picture: string };
 
 export type ServerToClientEvents = {
-  "rooms:list": (rooms: Room[]) => void;
-  "rooms:created": (room: Room) => void;
+  "rooms:list": (rooms: RoomSummary[]) => void;
+  "rooms:created": (room: RoomSummary) => void;
   "rooms:error": (payload: { message: string }) => void;
   "waiting": (payload: { message: string; roomId: string }) => void;
   // Tells WHO answered, never what they answered
