@@ -2,7 +2,7 @@ import { AppServer, AppSocket } from "./types";
 import crypto from "crypto";
 import { Room } from "../domain/room";
 import { rooms, userSockets } from ".";
-import { broadcastRooms, getAvailableRooms } from "./utils";
+import { broadcastRooms, getAvailableRooms, cancelGame, clearGameTimer } from "./utils";
 
 export function getRooms() {
   return rooms;
@@ -20,6 +20,8 @@ export function handleRoomEvents(io: AppServer, socket: AppSocket) {
       players: [],
       maxPlayers: 2,
       isGameRunning: false,
+      phase: "waiting",
+      currentQuestionIndex: 0,
       questions: [],
       answers: {}
     };
@@ -93,7 +95,13 @@ export function handleRoomEvents(io: AppServer, socket: AppSocket) {
     socket.leave(roomId);
     room.players = room.players.filter(p => p.id !== userId);
 
+    // A running game cannot continue with a missing player
+    if (room.isGameRunning) {
+      cancelGame(io, roomId, "A player left, the game was cancelled.");
+    }
+
     if (room.players.length === 0) {
+      clearGameTimer(roomId);
       delete rooms[roomId];
     }
 

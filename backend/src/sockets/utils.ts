@@ -1,5 +1,5 @@
 import { AppServer, AppSocket } from "./types";
-import { userSockets, rooms } from ".";
+import { userSockets, rooms, gameTimers } from ".";
 import { Room } from "../domain/room";
 
 export function handleSocketDisconnect(io: AppServer, socket: AppSocket) {
@@ -34,6 +34,7 @@ export function handleSocketDisconnect(io: AppServer, socket: AppSocket) {
 
         // If the room is empty, delete it
         if (room.players.length === 0) {
+          clearGameTimer(roomId);
           delete rooms[roomId];
         }
 
@@ -47,19 +48,38 @@ export function handleSocketDisconnect(io: AppServer, socket: AppSocket) {
   });
 }
 
+export function clearGameTimer(roomId: string) {
+  const timer = gameTimers.get(roomId);
+  if (timer) {
+    clearTimeout(timer);
+    gameTimers.delete(roomId);
+  }
+}
+
+// Puts the room back in its initial (not playing) state
+export function resetGame(room: Room) {
+  room.isGameRunning = false;
+  room.phase = "waiting";
+  room.currentQuestionIndex = 0;
+  room.questions = [];
+  room.answers = {};
+}
+
 export function cancelGame(io: AppServer, roomId: string, message: string) {
   const room = rooms[roomId];
   if (!room) return;
 
-  if (room.questionTimer) {
-    clearTimeout(room.questionTimer);
-    delete room.questionTimer;
-  }
-
-  room.isGameRunning = false;
-  room.questions = [];
-  room.answers = {};
+  clearGameTimer(roomId);
+  resetGame(room);
   io.to(roomId).emit("game:cancelled", { message });
+}
+
+// The room where this socket's user is currently playing (null if none).
+// Requires both the player list and the socket.io room membership to match.
+export function findRunningRoomOfPlayer(socket: AppSocket, userId: string): Room | null {
+  return Object.values(rooms).find(
+    r => r.isGameRunning && r.players.some(p => p.id === userId) && socket.rooms.has(r.id)
+  ) ?? null;
 }
 
 export function calculateScores(room: Room): { name: string, score: number, picture: string }[] {
