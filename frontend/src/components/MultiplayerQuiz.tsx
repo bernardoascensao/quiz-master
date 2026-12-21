@@ -192,7 +192,7 @@ export default function MultiplayerQuiz({ socket, roomId, quitRoom }: { socket: 
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 to-indigo-200 p-4">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-linear-to-br from-blue-100 to-indigo-200 p-4">
       <LobbyHeader user={user!} logout={logout} />
       <div className="bg-white shadow-xl rounded-2xl max-h-[70vh] p-6 max-w-md w-full">
         {renderContent()}
