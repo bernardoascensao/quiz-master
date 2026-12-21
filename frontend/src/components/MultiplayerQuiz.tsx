@@ -23,7 +23,7 @@ export default function MultiplayerQuiz({ socket, roomId, quitRoom }: { socket: 
 
   useEffect(() => {
     if (roomId && user && socket) {
-      socket.emit("player:ready", user, roomId);    
+      socket.emit("player:ready", roomId);    
     }
   }, [socket, roomId, user]);   // this prevents 'emits' when the socket is not ready yet
 
@@ -160,14 +160,14 @@ export default function MultiplayerQuiz({ socket, roomId, quitRoom }: { socket: 
   }, [hasAnswered]);
 
   const handleAnswer = (questionId: number, answer: string) => {
-    if (!user || !socket || hasAnswered) return;
+    if (!socket || hasAnswered) return;
     setHasAnswered(true);
-    socket.emit("answer", { player: { id: user.id, name: user.name }, answer: answer, questionId: questionId });
+    socket.emit("answer", { answer: answer, questionId: questionId });
   };
 
   const handleLeaveRoom = () => {
-    if (!socket || !roomId || !user) return;
-    socket.emit("rooms:leave", roomId, user.id);
+    if (!socket || !roomId) return;
+    socket.emit("rooms:leave", roomId);
     quitRoom();
   };
 

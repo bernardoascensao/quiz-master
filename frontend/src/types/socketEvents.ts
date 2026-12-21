@@ -1,6 +1,5 @@
 import { Question } from "./question";
 import { Room } from "./room";
-import { User } from "./user";
 
 export type ServerToClientEvents = {
   "rooms:list": (rooms: Room[]) => void;
@@ -17,9 +16,11 @@ export type ServerToClientEvents = {
 
 export type ClientToServerEvents = {
   "rooms:create": (name: string) => void;
-  "rooms:join": (data: { roomId: string, user: User }) => void;
-  "rooms:leave": (roomId: string, userId: string) => void;
-  "answer": (data: { player: { id: string, name: string }; answer: string; questionId: number }) => void;
-  "player:ready": (player: User, roomId: string) => void;
+  // The server identifies the player from the authenticated session (JWT cookie),
+  // so no user data is sent in these payloads.
+  "rooms:join": (data: { roomId: string }) => void;
+  "rooms:leave": (roomId: string) => void;
+  "answer": (data: { answer: string; questionId: number }) => void;
+  "player:ready": (roomId: string) => void;
   "game:finished": (roomId: string) => void;
 };

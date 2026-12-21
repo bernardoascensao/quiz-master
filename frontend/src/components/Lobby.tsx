@@ -29,11 +29,21 @@ export default function Lobby() {
     const handleRoomCreated = () => setCreating(false);
     const handleRoomError = (payload: { message: string }) => { console.error(payload.message); setError(payload.message) };
     const handleWaiting = ({ roomId }: { roomId: string }) => setRoomId(roomId);
+    // The server rejects sockets without a valid session: go back to the login page
+    const handleConnectError = (err: Error) => {
+      console.error("Socket connection failed:", err.message);
+      if (err.message === "Unauthorized") {
+        logout();
+      } else {
+        setError("Could not connect to the server.");
+      }
+    };
 
     socket.on("rooms:list", handleRoomsList);
     socket.on("rooms:created", handleRoomCreated);
     socket.on("rooms:error", handleRoomError);
     socket.on("waiting", handleWaiting);
+    socket.on("connect_error", handleConnectError);
 
     return () => {
       // this functions references must be the same as above to properly unregister
@@ -41,6 +51,7 @@ export default function Lobby() {
       socket.off("rooms:created", handleRoomCreated);
       socket.off("rooms:error", handleRoomError);
       socket.off("waiting", handleWaiting);
+      socket.off("connect_error", handleConnectError);
     };
   }, [socket]);
 
@@ -54,7 +65,7 @@ export default function Lobby() {
   const handleJoin = (roomId: string) => {
     if (!socket || !user) return;
     console.log(`User ${user.id} is joining room ${roomId}`);
-    socket.emit("rooms:join", { roomId, user });
+    socket.emit("rooms:join", { roomId });
   };
 
   if (!user) {
