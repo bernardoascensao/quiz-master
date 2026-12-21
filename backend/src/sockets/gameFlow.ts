@@ -3,7 +3,7 @@ import { rooms, gameTimers } from ".";
 import { getQuestions } from "../controllers/questionsController";
 import { Question, PublicQuestion } from "../domain/question";
 import { Room } from "../domain/room";
-import { broadcastRooms, calculateScores, cancelGame, clearGameTimer, resetGame } from "./utils";
+import { broadcastRooms, calculateScores, cancelGame, clearGameTimer, dissolveRoom } from "./utils";
 
 // The server owns the game clock: clients only render what they are told.
 export const COUNTDOWN_MS = 5000;
@@ -129,6 +129,5 @@ export function endQuestion(io: AppServer, roomId: string) {
 
 function finishGame(io: AppServer, room: Room) {
   io.to(room.id).emit("game:scores", { scores: calculateScores(room) });
-  resetGame(room);
-  broadcastRooms(io);
+  dissolveRoom(io, room.id); // rooms are single-use
 }

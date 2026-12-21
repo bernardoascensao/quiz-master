@@ -15,3 +15,11 @@ export interface Room {
   questions: Question[];
   answers: Record<number, Record<string, string>>; // Key: question.id, Value: { playerId: answer }
 };
+
+// What the lobby is allowed to see about a room: no player data (names, emails, ids)
+export interface RoomSummary {
+  id: string;
+  name: string;
+  playersCount: number;
+  maxPlayers: number;
+};

@@ -15,15 +15,13 @@ export function handleGameEvents(io: AppServer, socket: AppSocket) {
       return;
     }
 
-    if (room.isGameRunning) {
-      socket.emit("rooms:error", { message: "Game already started." });
-      return;
-    }
-
-    if (!room.players.find(p => p.id === player.id)) {
+    if (!room.players.some(p => p.id === player.id)) {
       socket.emit("rooms:error", { message: "You are not in this room." });
       return;
     }
+
+    // A second "ready" from a member while the game is already starting is harmless: ignore it
+    if (room.isGameRunning) return;
 
     if (room.players.length === room.maxPlayers) {
       startCountdown(io, room);

@@ -1,51 +1,48 @@
 import { AppServer, AppSocket } from "./types";
 import { userSockets, rooms, gameTimers } from ".";
-import { Room } from "../domain/room";
+import { Room, RoomSummary } from "../domain/room";
 
 export function handleSocketDisconnect(io: AppServer, socket: AppSocket) {
   socket.on("disconnect", () => {
-    // Search for the userId associated with this socket
-    let userIdToRemove: string | undefined;
-    for (const [userId, sockId] of userSockets.entries()) {
-      if (sockId === socket.id) {
-        userIdToRemove = userId;
-        break;
-      }
+    const userId = socket.data.user.id;
+
+    // Forget the session only if this socket is still the registered one
+    // (a newer connection of the same account may have replaced it already)
+    if (userSockets.get(userId) === socket.id) {
+      userSockets.delete(userId);
     }
 
-    if (!userIdToRemove) return;
-
-    // Remove the socket from the userSockets sessions map
-    userSockets.delete(userIdToRemove);
-
-    // Search for the room this user was in
-    for (const roomId in rooms) {
-      const room = rooms[roomId];
-      const playerIndex = room.players.findIndex(p => p.id === userIdToRemove);
-
-      if (playerIndex > -1) {
-        // If the game is running, cancel it for the others
-        if (room.isGameRunning) {
-          cancelGame(io, roomId, "A player disconnected, the game was cancelled.");
-        }
-
-        // Remove the player from the list
-        room.players.splice(playerIndex, 1);
-
-        // If the room is empty, delete it
-        if (room.players.length === 0) {
-          clearGameTimer(roomId);
-          delete rooms[roomId];
-        }
-
-        // Since a player can only be in one room, we stop the loop here
-        break; 
-      }
+    // A player is in at most one room, and only through their live socket
+    const room = findRoomOfUser(userId);
+    if (room) {
+      removePlayerFromRoom(io, room, userId, "A player disconnected, the game was cancelled.");
     }
-
-    // Notify the Lobby about the change (vacancy in the room or room deleted)
-    broadcastRooms(io);
   });
+}
+
+// The room (if any) this user is currently a player of
+export function findRoomOfUser(userId: string): Room | null {
+  return Object.values(rooms).find(r => r.players.some(p => p.id === userId)) ?? null;
+}
+
+// Removes a player from a room keeping the room consistent:
+// - a running game is cancelled for the others and the room is dissolved;
+// - a lobby room is deleted when it becomes empty.
+// Pass the player's socket when it is still connected so it also leaves the socket.io room.
+export function removePlayerFromRoom(io: AppServer, room: Room, userId: string, cancelMessage: string, socket?: AppSocket) {
+  // Leave first, so the leaving player does not receive the room's notifications
+  socket?.leave(room.id);
+
+  if (room.isGameRunning) {
+    cancelGame(io, room.id, cancelMessage);
+    return;
+  }
+
+  room.players = room.players.filter(p => p.id !== userId);
+  if (room.players.length === 0) {
+    delete rooms[room.id];
+  }
+  broadcastRooms(io);
 }
 
 export function clearGameTimer(roomId: string) {
@@ -56,22 +53,26 @@ export function clearGameTimer(roomId: string) {
   }
 }
 
-// Puts the room back in its initial (not playing) state
-export function resetGame(room: Room) {
-  room.isGameRunning = false;
-  room.phase = "waiting";
-  room.currentQuestionIndex = 0;
-  room.questions = [];
-  room.answers = {};
+// Removes a room and takes every remaining socket out of it.
+// Rooms are single-use: once a game is cancelled or finished nobody stays behind in a dead room.
+export function dissolveRoom(io: AppServer, roomId: string) {
+  clearGameTimer(roomId);
+
+  // Copy first: leaving modifies the adapter's set while we iterate
+  for (const socketId of [...(io.sockets.adapter.rooms.get(roomId) ?? [])]) {
+    io.sockets.sockets.get(socketId)?.leave(roomId);
+  }
+
+  delete rooms[roomId];
+  broadcastRooms(io);
 }
 
+// Tells the room's players the game is over and dissolves the room
 export function cancelGame(io: AppServer, roomId: string, message: string) {
-  const room = rooms[roomId];
-  if (!room) return;
+  if (!rooms[roomId]) return;
 
-  clearGameTimer(roomId);
-  resetGame(room);
   io.to(roomId).emit("game:cancelled", { message });
+  dissolveRoom(io, roomId);
 }
 
 // The room where this socket's user is currently playing (null if none).
@@ -108,6 +109,16 @@ export function broadcastRooms(io: AppServer) {
   io.emit("rooms:list", getAvailableRooms());
 }
 
-export function getAvailableRooms(): Room[] {
-  return Object.values(rooms).filter(r => !r.isGameRunning);
+export function toRoomSummary(room: Room): RoomSummary {
+  return {
+    id: room.id,
+    name: room.name,
+    playersCount: room.players.length,
+    maxPlayers: room.maxPlayers
+  };
+}
+
+// Rooms shown in the lobby: only joinable ones, and only public data about them
+export function getAvailableRooms(): RoomSummary[] {
+  return Object.values(rooms).filter(r => !r.isGameRunning).map(toRoomSummary);
 }
