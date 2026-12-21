@@ -19,16 +19,19 @@ This project implements a **client-server architecture** using WebSockets for bi
 
 ### 1. Real-Time Synchronization
 The game uses a state-machine approach to synchronize all players in a room, and the **server owns the clock**. Each room is always in one of these phases (`Room.phase`):
-`waiting` → `countdown` → `question` ⇄ `results` → (final scores, back to `waiting`).
+`waiting` → `countdown` → `question` ⇄ `results` → (final scores, then the room is dissolved).
 
 -   A question ends when **every player answered** or when its **15 s deadline** expires (server timer), whichever comes first. Clients never decide when a question or the game ends.
 -   All deadlines are sent as server timestamps (`endsAt`) together with `serverTime`, so each client can compensate its clock offset and the countdowns stay in sync.
 -   The correct answer is **never sent** with a question; it is revealed only in `question:results`, once the question is over.
 
 ### 2. Session & Socket Management
-To prevent "ghost" players and handle reconnections:
+To prevent "ghost" players and stale sessions (a dropped connection is not resumed: the player leaves the room and the game is cancelled):
 -   **User-to-Socket Mapping:** A `Map<string, string>` (`userSockets`) correlates persistent User IDs with volatile Socket IDs.
--   **Session Displacement:** If a user logs in from a different device/tab, the server detects the existing session and forcibly disconnects the old socket to maintain data integrity.
+-   **Session Displacement:** Each account has one live session. When the same account connects from another device/tab, the server forcibly disconnects the old socket (the client receives `io server disconnect`) and removes its player from any room, so no ghost players or zombie rooms are left behind.
+-   **One room per user:** A user can be in at most one room. `rooms:create` and `rooms:join` are rejected while the user is in another room, and joining the room you are already in is idempotent.
+-   **Single-use rooms:** The creator joins their room automatically (so rooms are never empty). When a game finishes or is cancelled, the room is dissolved and every remaining player is taken out of it, so nobody stays in a dead room.
+-   **Public room list:** The lobby only receives `RoomSummary` objects (`id`, `name`, `playersCount`, `maxPlayers`). Player data such as names, emails and ids is never broadcast. Room names are trimmed and capped at 30 characters, and at most 200 rooms can exist at once.
 
 ### 3. Resilience & Cleanup Logic
 -   **Graceful Degradation:** Automatic game cancellation (`cancelGame`) if a player disconnects during an active session, notifying remaining participants.
@@ -48,7 +51,7 @@ All sockets are authenticated: the server only accepts a connection that carries
 ### Client to Server (`ClientToServerEvents`)
 | Event | Payload | Description |
 | :--- | :--- | :--- |
-| `rooms:create` | `name?: string` | Initializes a new room instance. |
+| `rooms:create` | `name?: string` | Initializes a new room and joins the creator to it. |
 | `rooms:join` | `{ roomId }` | Validates room capacity and joins the socket to the room. |
 | `player:ready` | `roomId` | Flags player as ready; triggers game start if room is full. |
 | `answer` | `{ answer, questionId }` | Submits an answer for server-side validation. |
@@ -56,7 +59,10 @@ All sockets are authenticated: the server only accepts a connection that carries
 ### Server to Client (`ServerToClientEvents`)
 | Event | Payload | Description |
 | :--- | :--- | :--- |
-| `rooms:list` | `Room[]` | Broadcasts available rooms (filtered by active status). |
+| `rooms:list` | `RoomSummary[]` | Broadcasts joinable rooms (filtered by active status), without player data. |
+| `rooms:created` | `RoomSummary` | Confirms the creation of the room to its creator. |
+| `waiting` | `{ message, roomId }` | The player is now in the room, waiting for the game to start. |
+| `rooms:error` | `{ message }` | A room action was rejected (full, already in a room, etc.). |
 | `game:countdown` | `{ timeLeft, endsAt, serverTime }` | The game will start; `endsAt` is a server timestamp. |
 | `game:start` | `{ roomId, total }` | The game started (questions are sent one by one). |
 | `question:start` | `{ index, total, question, durationMs, endsAt, serverTime }` | Opens a question. `question` has no `answer` field. |
