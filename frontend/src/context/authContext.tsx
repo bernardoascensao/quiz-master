@@ -1,24 +1,23 @@
-import { createContext, useState, useEffect, useContext, ReactNode } from "react";
+import { useState, useEffect, useCallback, ReactNode } from "react";
 import { CredentialResponse } from "@react-oauth/google";
 import { User } from "../types/user";
+import { AuthContext } from "./authContextValue";
 
-// 2. Define what our context will provide
-interface AuthContextType {
-  user: User | null;
-  isAuthenticated: boolean;
-  isLoading: boolean;
-  login: (credentialResponse: CredentialResponse) => Promise<void>;
-  logout: () => Promise<void>;
+// Maps the user returned by the backend (JWT payload) to our User type
+function toUser(data: { sub: string; name: string; email: string; picture?: string }): User {
+  return {
+    id: data.sub, // 'sub' is the user ID from Google
+    name: data.name,
+    email: data.email,
+    picture: data.picture || "", // Fallback to empty string if no picture
+  };
 }
 
-// 3. Create the Context
-// The initial value is undefined because it will only have value within the Provider
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-// 4. Create the "Provider" (the component that will manage and provide the state)
+// The "Provider" is the component that manages and provides the auth state
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true); // Starts as true for initial verification
+  const [authError, setAuthError] = useState<string | null>(null);
 
   // Check if the user already has an active session in the backend
   useEffect(() => {
@@ -29,19 +28,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .then((res) => {
         if (res.ok) return res.json();
         // If the response is not OK (e.g.: 401), we consider not logged in
-        throw new Error("Not authenticated"); 
+        throw new Error("Not authenticated");
       })
       .then((data) => {
         // Assuming the backend responds with { loggedIn: true, user: { ... } }
         if (data && data.loggedIn) {
-          setUser(
-            {
-              id: data.user.sub, // 'sub' is the user ID from Google
-              name: data.user.name,
-              email: data.user.email,
-              picture: data.user.picture || "", // Fallback to empty string if no picture
-            }
-          );
+          setUser(toUser(data.user));
         }
       })
       .catch(() => setUser(null))
@@ -49,10 +41,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Login Function
-  const login = async (credentialResponse: CredentialResponse) => {
+  const login = useCallback(async (credentialResponse: CredentialResponse) => {
     const idToken = credentialResponse.credential;
-    if (!idToken) return;
+    if (!idToken) {
+      setAuthError("Google did not return a credential. Please try again.");
+      return;
+    }
 
+    setAuthError(null);
     try {
       const res = await fetch("http://localhost:5000/auth/google", {
         method: "POST",
@@ -60,26 +56,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify({ idToken }),
         credentials: "include",
       });
+      if (!res.ok) throw new Error(`Server responded with ${res.status}`);
+
       const data = await res.json();
       // Assuming the backend responds with the user object after login
-      if (data && data.user) {
-        setUser(
-          {
-            id: data.user.sub, // 'sub' is the user ID from Google
-            name: data.user.name,
-            email: data.user.email,
-            picture: data.user.picture || "", // Fallback to empty string if no picture
-          }
-        );
-      }
+      if (!data || !data.user) throw new Error("Unexpected server response");
+      setUser(toUser(data.user));
     } catch (error) {
       console.error("Login failed:", error);
       setUser(null);
+      setAuthError("Login failed. Please try again.");
     }
-  };
+  }, []);
 
-  // Logout Function
-  const logout = async () => {
+  // Logout Function (stable reference, so it can be used in effect dependencies)
+  const logout = useCallback(async () => {
     try {
       await fetch("http://localhost:5000/auth/logout", {
         method: "POST",
@@ -90,24 +81,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       setUser(null); // Remove the user from state anyway
     }
-  };
+  }, []);
 
   const value = {
     user,
     isAuthenticated: !!user, // Convert the 'user' object to a boolean
     isLoading,
+    authError,
     login,
     logout,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-// 5. Create a custom Hook to make using the context easier
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return context;
 }

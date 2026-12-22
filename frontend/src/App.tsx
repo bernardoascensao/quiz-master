@@ -1,5 +1,5 @@
 import Lobby from "./components/Lobby";
-import { useAuth } from "./context/authContext";
+import { useAuth } from "./hooks/useAuth";
 import LoginPage from "./components/LoginPage";
 
 export default function App() {

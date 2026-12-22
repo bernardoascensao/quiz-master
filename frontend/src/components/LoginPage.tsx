@@ -1,8 +1,12 @@
-import { useAuth } from "../context/authContext";
+import { useState } from "react";
+import { useAuth } from "../hooks/useAuth";
 import { GoogleLogin } from "@react-oauth/google";
 
 export default function LoginPage() {
-  const { login } = useAuth(); // Get the login function from auth context
+  const { login, authError } = useAuth(); // Get the login function from auth context
+  const [widgetError, setWidgetError] = useState<string | null>(null); // Errors from the Google button itself
+
+  const message = authError ?? widgetError;
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-linear-to-br from-blue-100 to-indigo-200 p-4">
@@ -13,8 +17,20 @@ export default function LoginPage() {
 
         {/* Google Login Button */}
         <div className="flex justify-center">
-          <GoogleLogin onSuccess={login} onError={() => console.log("Login Failed")} />
+          <GoogleLogin
+            onSuccess={(credentialResponse) => {
+              setWidgetError(null);
+              void login(credentialResponse);
+            }}
+            onError={() => setWidgetError("Google sign-in failed. Please try again.")}
+          />
         </div>
+
+        {message && (
+          <p role="alert" className="mt-4 text-center text-sm text-red-700">
+            {message}
+          </p>
+        )}
       </div>
     </div>
   );
