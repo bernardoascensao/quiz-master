@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, ReactNode } from "react";
 import { CredentialResponse } from "@react-oauth/google";
 import { User } from "../types/user";
 import { AuthContext } from "./authContextValue";
+import { API_URL } from "../config";
 
 // Maps the user returned by the backend (JWT payload) to our User type
 function toUser(data: { sub: string; name: string; email: string; picture?: string }): User {
@@ -21,7 +22,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Check if the user already has an active session in the backend
   useEffect(() => {
-    fetch("http://localhost:5000/auth/check", {
+    fetch(`${API_URL}/auth/check`, {
       method: "GET",
       credentials: "include",
     })
@@ -50,7 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     setAuthError(null);
     try {
-      const res = await fetch("http://localhost:5000/auth/google", {
+      const res = await fetch(`${API_URL}/auth/google`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ idToken }),
@@ -72,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Logout Function (stable reference, so it can be used in effect dependencies)
   const logout = useCallback(async () => {
     try {
-      await fetch("http://localhost:5000/auth/logout", {
+      await fetch(`${API_URL}/auth/logout`, {
         method: "POST",
         credentials: "include",
       });
