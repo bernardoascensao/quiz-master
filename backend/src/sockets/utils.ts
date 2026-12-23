@@ -1,4 +1,5 @@
 import { AppServer, AppSocket } from "./types";
+import { ScoreData } from "./events";
 import { userSockets, rooms, gameTimers } from ".";
 import { Room, RoomSummary } from "../domain/room";
 
@@ -83,7 +84,7 @@ export function findRunningRoomOfPlayer(socket: AppSocket, userId: string): Room
   ) ?? null;
 }
 
-export function calculateScores(room: Room): { name: string, score: number, picture: string }[] {
+export function calculateScores(room: Room): ScoreData[] {
   const scores: Record<string, number> = {};
   room.players.forEach(p => scores[p.id] = 0);
 

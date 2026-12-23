@@ -7,10 +7,6 @@ import { broadcastRooms, getAvailableRooms, findRoomOfUser, removePlayerFromRoom
 const MAX_ROOMS = 200;
 const MAX_ROOM_NAME_LENGTH = 30;
 
-export function getRooms() {
-  return rooms;
-}
-
 // Adds the socket's (authenticated) user to the room and tells everybody in it
 function joinRoom(io: AppServer, socket: AppSocket, room: Room) {
   const user = socket.data.user;
