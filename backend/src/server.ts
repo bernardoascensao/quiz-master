@@ -1,15 +1,14 @@
+import { env } from "./config/env";
 import expressApp from "./config/express";
 import { createServer } from "http";
-import dotenv from "dotenv";
 import { initSocket } from "./config/socket";
-
-dotenv.config();
-const PORT = process.env.PORT || 5000;
+import { initQuestions } from "./controllers/questionsController";
 
 export function startServer() {
+  initQuestions();
   const server = createServer(expressApp);
   initSocket(server);
-  server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+  server.listen(env.PORT, () => console.log(`Server running on port ${env.PORT}`));
 }
 
 startServer();

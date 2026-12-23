@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 import { parse } from "cookie";
 import { AppSocket } from "../sockets/types";
+import { env } from "../config/env";
 
 // Socket.io middleware: only sockets that carry a valid JWT cookie are allowed to connect.
 // The authenticated user is stored in socket.data.user and is the ONLY source of
@@ -11,7 +12,7 @@ export function socketAuth(socket: AppSocket, next: (err?: Error) => void) {
     const token = cookies.token;
     if (!token) return next(new Error("Unauthorized"));
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!, { algorithms: ["HS256"] });
+    const decoded = jwt.verify(token, env.JWT_SECRET, { algorithms: ["HS256"] });
     if (typeof decoded === "string" || typeof decoded.sub !== "string") {
       return next(new Error("Unauthorized"));
     }
