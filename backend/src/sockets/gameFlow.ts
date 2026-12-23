@@ -21,13 +21,13 @@ function schedule(roomId: string, ms: number, fn: () => void) {
 }
 
 // Unbiased Fisher-Yates shuffle on a COPY (the shared questions cache is never mutated)
-function pickRandom<T>(items: T[], count: number): T[] {
+function shuffled<T>(items: T[]): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  return copy.slice(0, count);
+  return copy;
 }
 
 function toPublicQuestion({ id, question, options }: Question): PublicQuestion {
@@ -67,7 +67,10 @@ async function startGame(io: AppServer, roomId: string) {
     // The room may have been cancelled or deleted while we were loading
     if (rooms[roomId] !== room || !room.isGameRunning) return;
 
-    room.questions = pickRandom(allQuestions, QUESTIONS_PER_GAME);
+    // Random questions, and random option order too, so the correct answer has no fixed position
+    room.questions = shuffled(allQuestions)
+      .slice(0, QUESTIONS_PER_GAME)
+      .map(q => ({ ...q, options: shuffled(q.options) }));
     room.answers = {};
 
     io.to(roomId).emit("game:start", { roomId, total: room.questions.length });
